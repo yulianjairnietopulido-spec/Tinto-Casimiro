@@ -3,1057 +3,359 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tinto Casimiro | Prototipo Interactivo</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fuente Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            crema: '#F7F3EE',
-            tarjeta: '#FFFFFF',
-            espresso: '#231A16',
-            tinta: '#1E1815',
-            secundario: '#594D46',
-            tinto: '#7A3E26',
-            'tinto-hover': '#5C2D1B',
-            borde: '#DED5CC',
-            activo: '#2E6F40',
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta name="description" content="Tinto Casimiro: cafeteria virtual de estudio y trabajo con filtros de ritmo, ambiente sonoro, Mesa Virtual, Manifiesto accesible y apoyo de Guia Visual.">
+  <title>Tinto Casimiro | Cafeteria virtual de estudio y trabajo</title>
   <style>
-    /* Reglas base de accesibilidad WCAG 2.1 AA y cero animaciones innecesarias */
+    :root {
+      --bg-crema: #F7F3EE;
+      --bg-tarjeta: #FFFFFF;
+      --bg-oscuro: #231A16;
+      --texto-principal: #1E1815;
+      --texto-secundario: #594D46;
+      --acento-tinto: #7A3E26;
+      --acento-tinto-hover: #5C2D1B;
+      --borde-suave: #DED5CC;
+      --estado-activo: #2E6F40;
+      --fuente-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --ancho-maximo: 1120px;
+      --radio: 8px;
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      background-color: #F7F3EE;
-      color: #1E1815;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: var(--fuente-base);
+      background-color: var(--bg-crema);
+      color: var(--texto-principal);
       line-height: 1.6;
-      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
 
-    /* Anillos de foco altamente visibles para navegación por teclado */
     :focus-visible {
-      outline: 3px solid #7A3E26 !important;
-      outline-offset: 3px !important;
+      outline: 3px solid var(--acento-tinto);
+      outline-offset: 2px;
     }
 
-    /* Ocultar vistas inactivas */
-    .vista-pagina {
+    .contenedor {
+      width: 90%;
+      max-width: var(--ancho-maximo);
+      margin: 0 auto;
+    }
+
+    .header-fijo {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-crema);
+      border-bottom: 1px solid var(--borde-suave);
+      padding: 1rem 0;
+    }
+
+    .nav-contenedor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--texto-principal);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-enlaces {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-enlaces button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--texto-principal);
+      cursor: pointer;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .nav-enlaces button:hover,
+    .nav-enlaces button[aria-current="page"] {
+      background-color: var(--borde-suave);
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radio);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      font-size: 1rem;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn-primario {
+      background-color: var(--acento-tinto);
+      color: #FFFFFF;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--acento-tinto-hover);
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      border-color: var(--texto-principal);
+      color: var(--texto-principal);
+    }
+
+    .btn-secundario:hover {
+      background-color: var(--texto-principal);
+      color: #FFFFFF;
+    }
+
+    main {
+      flex: 1;
+      padding: 2.5rem 0;
+    }
+
+    .vista {
       display: none;
     }
 
-    .vista-pagina.activa {
+    .vista.activa {
       display: block;
     }
 
-    /* Estilo tabular para el reloj Pomodoro */
-    .tabular-nums {
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tarjeta-mesa {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--borde-suave);
+      border-radius: var(--radio);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .tag {
+      background-color: var(--bg-crema);
+      border: 1px solid var(--borde-suave);
+      font-size: 0.85rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .estado-cupo {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--estado-activo);
+    }
+
+    .hero {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--texto-secundario);
+      max-width: 65ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-acciones {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .bloque-inclusion {
+      background-color: var(--bg-tarjeta);
+      border-left: 4px solid var(--acento-tinto);
+      padding: 2rem;
+      border-radius: var(--radio);
+    }
+
+    .bloque-inclusion p {
+      margin-bottom: 1.25rem;
+      max-width: 70ch;
+    }
+
+    .panel-filtros {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--borde-suave);
+      padding: 1.5rem;
+      border-radius: var(--radio);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .campo-filtro {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .campo-filtro label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .campo-filtro select {
+      padding: 0.6rem;
+      border: 1px solid var(--texto-secundario);
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .aviso-guia {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--acento-tinto);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radio);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .layout-mesa {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 850px) {
+      .layout-mesa {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contenedor-jitsi {
+      background-color: var(--bg-oscuro);
+      border-radius: var(--radio);
+      overflow: hidden;
+      min-height: 440px;
+    }
+
+    .contenedor-jitsi iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      border: 0;
+    }
+
+    .herramientas-mesa {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .modulo-lateral {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--borde-suave);
+      padding: 1.5rem;
+      border-radius: var(--radio);
+    }
+
+    .reloj-pomodoro {
+      font-size: 2.75rem;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
+      margin: 0.5rem 0 1rem;
     }
 
-    /* Estilización personalizada ligera para el control de volumen */
-    input[type="range"] {
-      accent-color: #7A3E26;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col bg-crema text-tinta antialiased">
-
-  <!-- Barra superior informativa del archivo actual (simula la navegación multipágina) -->
-  <div class="bg-espresso text-crema text-xs py-1.5 px-4 border-b border-secundario">
-    <div class="max-w-[1120px] mx-auto flex flex-wrap justify-between items-center gap-2">
-      <span>Vista previa de arquitectura multipágina • <strong>Cero animaciones invasivas (WCAG 2.1 AA)</strong></span>
-      <span class="font-mono bg-tinto px-2 py-0.5 rounded text-white" id="indicador-archivo">Archivo: index.html</span>
-    </div>
-  </div>
-
-  <!-- HEADER FIJO -->
-  <header class="sticky top-0 z-50 bg-crema border-b border-borde py-4">
-    <div class="w-[92%] max-w-[1120px] mx-auto flex flex-wrap justify-between items-center gap-4">
-      <!-- Logo -->
-      <a href="#inicio" onclick="cambiarVista('inicio'); return false;" class="flex items-center gap-2.5 text-xl font-extrabold text-tinta tracking-tight rounded-md px-1">
-        <svg class="w-6 h-6 text-tinto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
-          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-          <line x1="6" y1="2" x2="6" y2="4"/>
-          <line x1="10" y1="2" x2="10" y2="4"/>
-          <line x1="14" y1="2" x2="14" y2="4"/>
-        </svg>
-        <span>Tinto Casimiro</span>
-      </a>
-
-      <!-- Navegación principal (4 enlaces) -->
-      <nav aria-label="Navegación principal">
-        <ul class="flex flex-wrap items-center gap-1 sm:gap-3">
-          <li>
-            <button type="button" data-nav="inicio" onclick="cambiarVista('inicio')" aria-current="page"
-              class="nav-link px-3 py-2 rounded-md font-semibold text-sm sm:text-base bg-borde text-tinta cursor-pointer">
-              Inicio
-            </button>
-          </li>
-          <li>
-            <button type="button" data-nav="radar" onclick="cambiarVista('radar')"
-              class="nav-link px-3 py-2 rounded-md font-medium text-sm sm:text-base text-tinta hover:bg-borde/60 cursor-pointer">
-              El Radar
-            </button>
-          </li>
-          <li>
-            <button type="button" data-nav="mesa" onclick="cambiarVista('mesa', false)"
-              class="nav-link px-3 py-2 rounded-md font-medium text-sm sm:text-base text-tinta hover:bg-borde/60 cursor-pointer">
-              Mesa Virtual
-            </button>
-          </li>
-          <li>
-            <button type="button" data-nav="manifiesto" onclick="cambiarVista('manifiesto')"
-              class="nav-link px-3 py-2 rounded-md font-medium text-sm sm:text-base text-tinta hover:bg-borde/60 cursor-pointer">
-              Manifiesto
-            </button>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="flex-1 w-[92%] max-w-[1120px] mx-auto py-8 sm:py-12">
-
-    <!-- =====================================================================
-         1. VISTA: INICIO (index.html)
-    ====================================================================== -->
-    <div id="vista-inicio" class="vista-pagina activa">
-      <!-- Hero Section -->
-      <section class="pb-12 mb-12 border-b border-borde" aria-labelledby="hero-titulo">
-        <div class="inline-block bg-tarjeta border border-borde text-secundario text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-md mb-4">
-          Cafetería Virtual de Enfoque Profundo
-        </div>
-        <h1 id="hero-titulo" class="text-3xl sm:text-5xl font-extrabold text-tinta leading-tight tracking-tight max-w-3xl mb-5">
-          Un tinto caliente y compañía silenciosa para avanzar en tus proyectos.
-        </h1>
-        <p class="text-lg sm:text-xl text-secundario max-w-2xl mb-8 leading-relaxed">
-          Conecta en sesiones de estudio o trabajo profundo mediante filtros estrictos de afinidad. Sin distracciones, sin algoritmos invasivos y con apoyo visual accesible.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <button type="button" onclick="cambiarVista('radar')"
-            class="px-6 py-3.5 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-base border-2 border-transparent cursor-pointer">
-            Buscar mi mesa
-          </button>
-          <button type="button" onclick="cambiarVista('mesa', true)"
-            class="px-6 py-3.5 rounded-lg bg-transparent hover:bg-tinta text-tinta hover:text-white font-semibold text-base border-2 border-tinta cursor-pointer">
-            Solicitar Guía Visual
-          </button>
-        </div>
-      </section>
-
-      <!-- Vista previa de 3 mesas activas -->
-      <section class="mb-14" aria-labelledby="mesas-activas-titulo">
-        <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
-          <div>
-            <h2 id="mesas-activas-titulo" class="text-2xl sm:text-3xl font-bold text-tinta">Mesas activas ahora</h2>
-            <p class="text-secundario text-sm sm:text-base mt-1">Salas abiertas con cupo disponible para entrar de inmediato.</p>
-          </div>
-          <button type="button" onclick="cambiarVista('radar')" class="text-tinto font-semibold underline hover:text-tinto-hover text-sm sm:text-base cursor-pointer">
-            Ver todas las salas en El Radar &rarr;
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- Tarjeta 1 -->
-          <article class="bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5">
-            <div>
-              <div class="flex items-center gap-2 text-sm font-bold text-activo mb-2">
-                <span aria-hidden="true">●</span>
-                <span>3/4 lugares ocupados</span>
-              </div>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #04 — Maquetación y Código</h3>
-              <p class="text-secundario text-sm mb-4">Sesión enfocada en desarrollo frontend, HTML semántico y resolución de bugs en silencio.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Pomodoro 50/10</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Lo-Fi Instrumental</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Código</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #04 — Maquetación y Código', 'Pomodoro 50/10 • Lo-Fi Instrumental')"
-              class="w-full py-3 px-4 rounded-lg border-2 border-tinta text-tinta hover:bg-tinta hover:text-white font-semibold text-sm cursor-pointer">
-              Unirme a la mesa
-            </button>
-          </article>
-
-          <!-- Tarjeta 2 -->
-          <article class="bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5">
-            <div>
-              <div class="flex items-center gap-2 text-sm font-bold text-activo mb-2">
-                <span aria-hidden="true">●</span>
-                <span>2/4 lugares ocupados</span>
-              </div>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #09 — Bocetación e Ilustración</h3>
-              <p class="text-secundario text-sm mb-4">Espacio tranquilo para adelantar entregas de diseño editorial, storyboard o dibujo.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Flujo continuo</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Ambiente Cafetería</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Diseño</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #09 — Bocetación e Ilustración', 'Flujo continuo • Ambiente Cafetería')"
-              class="w-full py-3 px-4 rounded-lg border-2 border-tinta text-tinta hover:bg-tinta hover:text-white font-semibold text-sm cursor-pointer">
-              Unirme a la mesa
-            </button>
-          </article>
-
-          <!-- Tarjeta 3 -->
-          <article class="bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5">
-            <div>
-              <div class="flex items-center gap-2 text-sm font-bold text-activo mb-2">
-                <span aria-hidden="true">●</span>
-                <span>1/3 lugares ocupados</span>
-              </div>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #12 — Lectura y Escritura</h3>
-              <p class="text-secundario text-sm mb-4">Cámara opcional, micrófonos cerrados y pausa de 5 minutos para charlar al final.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Pomodoro 25/5</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Silencio absoluto</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Escritura</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #12 — Lectura y Escritura', 'Pomodoro 25/5 • Silencio absoluto')"
-              class="w-full py-3 px-4 rounded-lg border-2 border-tinta text-tinta hover:bg-tinta hover:text-white font-semibold text-sm cursor-pointer">
-              Unirme a la mesa
-            </button>
-          </article>
-        </div>
-      </section>
-
-      <!-- Bloque de Inclusión -->
-      <section class="bg-tarjeta border border-borde border-l-4 border-l-tinto rounded-lg p-6 sm:p-8" aria-labelledby="inclusion-titulo">
-        <h2 id="inclusion-titulo" class="text-2xl font-bold text-tinta mb-3">
-          Diseñado para todas las formas de enfocar la mente
-        </h2>
-        <p class="text-secundario text-base max-w-3xl mb-6 leading-relaxed">
-          En Tinto Casimiro entendemos que la concentración es diversa. Contamos con salas de cámara apagada obligatoria, acompañamiento mediante <strong class="text-tinta">Guía Visual</strong> para personas con baja visión o neurodivergencias, y una interfaz limpia compatible con lectores de pantalla y navegación exclusiva por teclado.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <button type="button" onclick="cambiarVista('manifiesto')"
-            class="px-5 py-2.5 rounded-lg border-2 border-tinta text-tinta hover:bg-tinta hover:text-white font-semibold text-sm cursor-pointer">
-            Conocer nuestras normas y accesibilidad
-          </button>
-          <button type="button" onclick="cambiarVista('mesa', true)"
-            class="px-5 py-2.5 rounded-lg bg-crema border border-borde text-tinta hover:bg-borde font-semibold text-sm cursor-pointer">
-            Probar modo Guía Visual
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <!-- =====================================================================
-         2. VISTA: EL RADAR (radar.html)
-    ====================================================================== -->
-    <div id="vista-radar" class="vista-pagina">
-      <div class="mb-8">
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-tinta mb-2">El Radar de Mesas</h1>
-        <p class="text-secundario text-base sm:text-lg">Filtra las salas disponibles en tiempo real según tu ritmo de trabajo y ambiente preferido.</p>
-      </div>
-
-      <!-- Panel de controles de filtrado -->
-      <section class="bg-tarjeta border border-borde rounded-lg p-6 mb-8" aria-label="Filtros de búsqueda de mesas">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <!-- Filtro 1: Ritmo -->
-          <div class="flex flex-col gap-2">
-            <label for="filtro-ritmo" class="font-bold text-sm text-tinta">Ritmo de estudio</label>
-            <select id="filtro-ritmo" onchange="filtrarMesas()"
-              class="p-3 border border-secundario rounded-md bg-white text-tinta text-base font-medium cursor-pointer">
-              <option value="todos">Todos los ritmos</option>
-              <option value="50-10">Pomodoro 50/10</option>
-              <option value="25-5">Pomodoro 25/5</option>
-              <option value="continuo">Flujo continuo (sin pausas)</option>
-            </select>
-          </div>
-
-          <!-- Filtro 2: Universo musical -->
-          <div class="flex flex-col gap-2">
-            <label for="filtro-musica" class="font-bold text-sm text-tinta">Universo musical</label>
-            <select id="filtro-musica" onchange="filtrarMesas()"
-              class="p-3 border border-secundario rounded-md bg-white text-tinta text-base font-medium cursor-pointer">
-              <option value="todos">Cualquier ambiente</option>
-              <option value="lofi">Lo-Fi Instrumental</option>
-              <option value="cafeteria">Ambiente Cafetería</option>
-              <option value="silencio">Silencio absoluto</option>
-            </select>
-          </div>
-
-          <!-- Filtro 3: Área creativa -->
-          <div class="flex flex-col gap-2">
-            <label for="filtro-area" class="font-bold text-sm text-tinta">Área creativa</label>
-            <select id="filtro-area" onchange="filtrarMesas()"
-              class="p-3 border border-secundario rounded-md bg-white text-tinta text-base font-medium cursor-pointer">
-              <option value="todos">Todas las áreas</option>
-              <option value="diseno">Diseño e Ilustración</option>
-              <option value="codigo">Código y Tecnología</option>
-              <option value="escritura">Escritura e Investigación</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="mt-4 pt-4 border-t border-borde flex flex-wrap justify-between items-center gap-2 text-sm">
-          <span id="contador-resultados" class="font-semibold text-secundario" aria-live="polite">Mostrando 6 mesas disponibles</span>
-          <button type="button" onclick="reiniciarFiltros()" class="text-tinto font-semibold underline hover:text-tinto-hover cursor-pointer">
-            Limpiar filtros
-          </button>
-        </div>
-      </section>
-
-      <!-- Grid de salas filtrables -->
-      <section aria-label="Resultados de salas disponibles">
-        <div id="grid-mesas" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Sala 1 -->
-          <article class="tarjeta-radar bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5"
-            data-ritmo="50-10" data-musica="lofi" data-area="codigo">
-            <div>
-              <span class="inline-block text-sm font-bold text-activo mb-2">● 3/4 lugares disponibles</span>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #04 — Maquetación y Código</h3>
-              <p class="text-secundario text-sm mb-4">Desarrollo web frontend, accesibilidad y revisión de estilos CSS.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Pomodoro 50/10</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Lo-Fi Instrumental</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Código y Tecnología</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #04 — Maquetación y Código', 'Pomodoro 50/10 • Lo-Fi Instrumental')"
-              class="w-full py-3 px-4 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-sm cursor-pointer">
-              Entrar a la mesa
-            </button>
-          </article>
-
-          <!-- Sala 2 -->
-          <article class="tarjeta-radar bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5"
-            data-ritmo="continuo" data-musica="cafeteria" data-area="diseno">
-            <div>
-              <span class="inline-block text-sm font-bold text-activo mb-2">● 2/4 lugares disponibles</span>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #09 — Editorial y Gráfica</h3>
-              <p class="text-secundario text-sm mb-4">Diagramación de libros, sistemas visuales y bocetación libre sin interrupciones.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Flujo continuo</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Ambiente Cafetería</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Diseño e Ilustración</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #09 — Editorial y Gráfica', 'Flujo continuo • Ambiente Cafetería')"
-              class="w-full py-3 px-4 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-sm cursor-pointer">
-              Entrar a la mesa
-            </button>
-          </article>
-
-          <!-- Sala 3 -->
-          <article class="tarjeta-radar bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5"
-            data-ritmo="25-5" data-musica="silencio" data-area="escritura">
-            <div>
-              <span class="inline-block text-sm font-bold text-activo mb-2">● 1/3 lugares disponibles</span>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #12 — Tesis y Bitácoras</h3>
-              <p class="text-secundario text-sm mb-4">Redacción académica, ensayos y lectura profunda en silencio total.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Pomodoro 25/5</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Silencio absoluto</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Escritura e Investigación</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #12 — Tesis y Bitácoras', 'Pomodoro 25/5 • Silencio absoluto')"
-              class="w-full py-3 px-4 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-sm cursor-pointer">
-              Entrar a la mesa
-            </button>
-          </article>
-
-          <!-- Sala 4 -->
-          <article class="tarjeta-radar bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5"
-            data-ritmo="50-10" data-musica="cafeteria" data-area="diseno">
-            <div>
-              <span class="inline-block text-sm font-bold text-activo mb-2">● 2/5 lugares disponibles</span>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #15 — Animación e Ilustración</h3>
-              <p class="text-secundario text-sm mb-4">Limpieza de cuadros, color y arte conceptual con sonido de lluvia y tazas.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Pomodoro 50/10</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Ambiente Cafetería</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Diseño e Ilustración</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #15 — Animación e Ilustración', 'Pomodoro 50/10 • Ambiente Cafetería')"
-              class="w-full py-3 px-4 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-sm cursor-pointer">
-              Entrar a la mesa
-            </button>
-          </article>
-
-          <!-- Sala 5 -->
-          <article class="tarjeta-radar bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5"
-            data-ritmo="25-5" data-musica="lofi" data-area="codigo">
-            <div>
-              <span class="inline-block text-sm font-bold text-activo mb-2">● 3/4 lugares disponibles</span>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #18 — Backend y Bases de Datos</h3>
-              <p class="text-secundario text-sm mb-4">Arquitectura de APIs, consultas SQL y pruebas unitarias en bloques cortos.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Pomodoro 25/5</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Lo-Fi Instrumental</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Código y Tecnología</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #18 — Backend y Bases de Datos', 'Pomodoro 25/5 • Lo-Fi Instrumental')"
-              class="w-full py-3 px-4 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-sm cursor-pointer">
-              Entrar a la mesa
-            </button>
-          </article>
-
-          <!-- Sala 6 -->
-          <article class="tarjeta-radar bg-tarjeta border border-borde rounded-lg p-6 flex flex-col justify-between gap-5"
-            data-ritmo="continuo" data-musica="silencio" data-area="escritura">
-            <div>
-              <span class="inline-block text-sm font-bold text-activo mb-2">● 1/4 lugares disponibles</span>
-              <h3 class="text-xl font-bold text-tinta mb-2">Mesa #21 — Guion y Narrativa</h3>
-              <p class="text-secundario text-sm mb-4">Inmersión total de escritura creativa sin alarmas intermedias.</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Flujo continuo</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Silencio absoluto</span>
-                <span class="bg-crema border border-borde text-tinta text-xs font-medium px-2.5 py-1 rounded">Escritura e Investigación</span>
-              </div>
-            </div>
-            <button type="button" onclick="entrarAMesa('Mesa #21 — Guion y Narrativa', 'Flujo continuo • Silencio absoluto')"
-              class="w-full py-3 px-4 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-sm cursor-pointer">
-              Entrar a la mesa
-            </button>
-          </article>
-
-        </div>
-
-        <!-- Estado vacío cuando ningún filtro coincide -->
-        <div id="sin-resultados" class="hidden bg-tarjeta border border-borde rounded-lg p-8 text-center">
-          <h3 class="text-xl font-bold text-tinta mb-2">No hay mesas abiertas con esa combinación exacta</h3>
-          <p class="text-secundario mb-4">Prueba cambiando el universo musical o restableciendo los filtros para ver todas las salas disponibles.</p>
-          <button type="button" onclick="reiniciarFiltros()" class="px-5 py-2.5 rounded-lg bg-tinto text-white font-semibold text-sm cursor-pointer">
-            Mostrar todas las mesas
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <!-- =====================================================================
-         3. VISTA: MESA VIRTUAL / GUÍA VISUAL (mesa.html)
-    ====================================================================== -->
-    <div id="vista-mesa" class="vista-pagina">
-      <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
-        <div>
-          <span id="mesa-subtitulo-ritmo" class="text-xs font-bold uppercase tracking-wider text-tinto">Pomodoro 50/10 • Lo-Fi Instrumental</span>
-          <h1 id="mesa-titulo-principal" class="text-2xl sm:text-4xl font-extrabold text-tinta mt-1">Mesa #04 — Maquetación y Código</h1>
-        </div>
-        <button type="button" onclick="cambiarVista('radar')"
-          class="px-4 py-2 rounded-lg border border-borde bg-tarjeta hover:bg-borde text-tinta text-sm font-semibold cursor-pointer">
-          &larr; Cambiar de mesa
-        </button>
-      </div>
-
-      <!-- Banner condicional de Guía Visual -->
-      <div id="banner-guia-visual" class="hidden bg-tarjeta border-2 border-tinto rounded-lg p-5 mb-6 flex flex-wrap justify-between items-center gap-4" role="region" aria-label="Asistencia de Guía Visual activa">
-        <div class="flex items-start gap-3">
-          <div class="bg-tinto text-white font-bold px-2.5 py-1 rounded text-xs uppercase mt-0.5">Guía Visual</div>
-          <div>
-            <h2 class="font-bold text-tinta text-base">Modo de Acompañamiento y Accesibilidad Activo</h2>
-            <p class="text-secundario text-sm">Un anfitrión de Tinto Casimiro está disponible en la sala para describir el entorno, ayudarte a configurar el temporizador o acompañarte en el inicio de tu sesión.</p>
-          </div>
-        </div>
-        <button type="button" onclick="desactivarGuiaVisual()" class="text-xs font-semibold underline text-secundario hover:text-tinta cursor-pointer">
-          Ocultar aviso
-        </button>
-      </div>
-
-      <!-- Layout de 2 columnas: Sala Jitsi (Izquierda) + Herramientas Pomodoro/Audio (Derecha) -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        <!-- Columna Principal (2/3): Interfaz de Sala Virtual tipo Jitsi Meet -->
-        <section class="lg:col-span-2 bg-espresso text-crema rounded-lg border border-espresso overflow-hidden flex flex-col justify-between min-h-[470px]" aria-label="Videollamada de la mesa">
-          <!-- Cabecera de la sala Jitsi -->
-          <div class="px-5 py-3 bg-black/30 border-b border-white/10 flex flex-wrap justify-between items-center gap-2 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-activo inline-block" aria-hidden="true"></span>
-              <span class="font-semibold">Sala cifrada Jitsi Meet • TintoCasimiroMesa04</span>
-            </div>
-            <span class="text-crema/70 font-mono" id="estado-microfono-banner">Micrófono silenciado por norma de enfoque</span>
-          </div>
-
-          <!-- Cuadrícula de participantes -->
-          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
-            <!-- Participante 1: Tú -->
-            <div class="bg-[#2F241F] border border-white/15 rounded-lg p-4 flex flex-col justify-between min-h-[165px]">
-              <div class="flex justify-between items-start">
-                <span class="text-xs bg-tinto text-white px-2 py-0.5 rounded font-semibold">Tú (Enfoque)</span>
-                <span id="badge-cam-propia" class="text-xs text-crema/70 bg-black/40 px-2 py-0.5 rounded">Cámara apagada</span>
-              </div>
-              <div class="my-3 flex flex-col items-center justify-center text-center">
-                <div id="avatar-propio" class="w-14 h-14 rounded-full bg-tinto/30 border-2 border-tinto flex items-center justify-center text-lg font-bold text-crema">
-                  TÚ
-                </div>
-                <p id="texto-estado-cam" class="text-xs text-crema/80 mt-2">Trabajando en maquetación</p>
-              </div>
-              <div class="flex justify-between items-center text-xs text-crema/70 border-t border-white/10 pt-2">
-                <span>Meta: Terminar HTML/CSS</span>
-                <span id="icono-mic-propio" class="font-semibold text-amber-300">Mic: Silenciado</span>
-              </div>
-            </div>
-
-            <!-- Participante 2: Camila R. -->
-            <div class="bg-[#2F241F] border border-white/15 rounded-lg p-4 flex flex-col justify-between min-h-[165px]">
-              <div class="flex justify-between items-start">
-                <span class="text-xs bg-white/10 text-crema px-2 py-0.5 rounded font-medium">Camila R.</span>
-                <span class="text-xs text-crema/70 bg-black/40 px-2 py-0.5 rounded">Solo escritorio</span>
-              </div>
-              <div class="my-3 flex flex-col items-center justify-center text-center">
-                <div class="w-14 h-14 rounded-full bg-crema/10 border border-crema/30 flex items-center justify-center text-lg font-bold text-crema">
-                  CR
-                </div>
-                <p class="text-xs text-crema/80 mt-2">Refactorizando componentes UI</p>
-              </div>
-              <div class="flex justify-between items-center text-xs text-crema/70 border-t border-white/10 pt-2">
-                <span>Meta: Revisar contraste</span>
-                <span>Mic: Silenciado</span>
-              </div>
-            </div>
-
-            <!-- Participante 3: Mateo G. -->
-            <div class="bg-[#2F241F] border border-white/15 rounded-lg p-4 flex flex-col justify-between min-h-[165px]">
-              <div class="flex justify-between items-start">
-                <span class="text-xs bg-white/10 text-crema px-2 py-0.5 rounded font-medium">Mateo G.</span>
-                <span class="text-xs text-crema/70 bg-black/40 px-2 py-0.5 rounded">Cámara apagada</span>
-              </div>
-              <div class="my-3 flex flex-col items-center justify-center text-center">
-                <div class="w-14 h-14 rounded-full bg-crema/10 border border-crema/30 flex items-center justify-center text-lg font-bold text-crema">
-                  MG
-                </div>
-                <p class="text-xs text-crema/80 mt-2">Documentación técnica</p>
-              </div>
-              <div class="flex justify-between items-center text-xs text-crema/70 border-t border-white/10 pt-2">
-                <span>Meta: 3 secciones listas</span>
-                <span>Mic: Silenciado</span>
-              </div>
-            </div>
-
-            <!-- Participante 4: Anfitrión / Cupo libre -->
-            <div id="tarjeta-cuarto-participante" class="bg-[#2A201B] border border-dashed border-white/25 rounded-lg p-4 flex flex-col justify-center items-center text-center min-h-[165px]">
-              <span class="text-sm font-semibold text-crema/90">1 lugar disponible en esta mesa</span>
-              <p class="text-xs text-crema/60 mt-1 max-w-[22ch]">Espacio silencioso listo para otro estudiante o creador.</p>
-            </div>
-          </div>
-
-          <!-- Barra inferior de controles Jitsi -->
-          <div class="px-5 py-3.5 bg-black/40 border-t border-white/10 flex flex-wrap justify-center items-center gap-3">
-            <button type="button" id="btn-toggle-mic" onclick="toggleMic()"
-              class="px-4 py-2 rounded-md bg-white/10 hover:bg-white/20 text-crema text-xs sm:text-sm font-semibold border border-white/20 cursor-pointer">
-              Activar Micrófono (Solo descanso)
-            </button>
-            <button type="button" id="btn-toggle-cam" onclick="toggleCam()"
-              class="px-4 py-2 rounded-md bg-white/10 hover:bg-white/20 text-crema text-xs sm:text-sm font-semibold border border-white/20 cursor-pointer">
-              Encender Cámara
-            </button>
-            <button type="button" onclick="cambiarVista('inicio')"
-              class="px-4 py-2 rounded-md bg-red-800 hover:bg-red-700 text-white text-xs sm:text-sm font-semibold cursor-pointer">
-              Salir de la mesa
-            </button>
-          </div>
-        </section>
-
-        <!-- Barra Lateral (1/3): Temporizador Pomodoro + Reproductor Lo-Fi/Cafetería -->
-        <aside class="flex flex-col gap-6">
-          
-          <!-- Módulo 1: Temporizador Pomodoro 50/10 -->
-          <section class="bg-tarjeta border border-borde rounded-lg p-6" aria-labelledby="titulo-pomodoro">
-            <div class="flex justify-between items-center mb-1">
-              <h2 id="titulo-pomodoro" class="text-lg font-bold text-tinta">Temporizador Pomodoro</h2>
-              <span class="text-xs font-semibold bg-crema border border-borde px-2 py-0.5 rounded text-secundario">50 / 10 min</span>
-            </div>
-            <p id="estado-pomodoro" class="text-sm text-secundario" aria-live="polite">Bloque de enfoque profundo (50 min)</p>
-
-            <div id="display-tiempo" class="text-5xl font-extrabold text-tinta tabular-nums my-4 tracking-tight" aria-live="off">
-              50:00
-            </div>
-
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" id="btn-iniciar" onclick="iniciarPomodoro()"
-                class="py-2.5 px-3 rounded-lg bg-tinto hover:bg-tinto-hover text-white font-semibold text-sm cursor-pointer">
-                Iniciar
-              </button>
-              <button type="button" id="btn-pausar" onclick="pausarPomodoro()"
-                class="py-2.5 px-3 rounded-lg border-2 border-tinta text-tinta hover:bg-tinta hover:text-white font-semibold text-sm cursor-pointer">
-                Pausar
-              </button>
-              <button type="button" id="btn-reiniciar" onclick="reiniciarPomodoro()"
-                class="py-2.5 px-3 rounded-lg border-2 border-borde text-tinta hover:bg-borde font-semibold text-sm cursor-pointer">
-                Reiniciar
-              </button>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-borde flex justify-between items-center text-xs">
-              <span class="text-secundario">Cambiar fase rápida:</span>
-              <div class="flex gap-2">
-                <button type="button" onclick="establecerModoPomodoro(false)" class="underline font-semibold text-tinto cursor-pointer">50m Enfoque</button>
-                <button type="button" onclick="establecerModoPomodoro(true)" class="underline font-semibold text-secundario hover:text-tinta cursor-pointer">10m Descanso</button>
-              </div>
-            </div>
-          </section>
-
-          <!-- Módulo 2: Reproductor ligero de audio Lo-Fi / Cafetería -->
-          <section class="bg-tarjeta border border-borde rounded-lg p-6" aria-labelledby="titulo-audio">
-            <h2 id="titulo-audio" class="text-lg font-bold text-tinta mb-1">Ambiente Sonoro</h2>
-            <p class="text-sm text-secundario mb-4">Murmullo suave de cafetería y acorde cálido Lo-Fi (generado localmente sin peso extra).</p>
-
-            <!-- Selección de pista -->
-            <div class="flex flex-col gap-2 mb-4">
-              <label for="selector-ambiente" class="text-xs font-bold uppercase text-secundario">Pista de ambiente</label>
-              <select id="selector-ambiente" onchange="cambiarTipoAmbiente()"
-                class="p-2.5 border border-secundario rounded-md bg-white text-tinta text-sm font-medium cursor-pointer">
-                <option value="cafeteria">Cafetería tranquila + lluvia ligera</option>
-                <option value="lofi">Acorde cálido Lo-Fi (Binaural suave)</option>
-              </select>
-            </div>
-
-            <!-- Controles tipo reproductor HTML5 -->
-            <div class="bg-crema border border-borde rounded-lg p-3.5">
-              <div class="flex items-center justify-between gap-3 mb-3">
-                <button type="button" id="btn-audio-toggle" onclick="toggleAudioAmbiente()"
-                  class="px-4 py-2 rounded-md bg-tinto hover:bg-tinto-hover text-white font-semibold text-xs sm:text-sm cursor-pointer">
-                  ▶ Reproducir ambiente
-                </button>
-                <span id="estado-audio" class="text-xs font-semibold text-secundario" aria-live="polite">Detenido</span>
-              </div>
-
-              <div class="flex items-center gap-3">
-                <label for="volumen-audio" class="text-xs font-semibold text-tinta">Volumen</label>
-                <input id="volumen-audio" type="range" min="0" max="100" value="45" oninput="ajustarVolumenAudio(this.value)"
-                  class="w-full cursor-pointer">
-                <span id="valor-volumen" class="text-xs font-mono text-secundario w-9 text-right">45%</span>
-              </div>
-            </div>
-          </section>
-
-        </aside>
-      </div>
-    </div>
-
-    <!-- =====================================================================
-         4. VISTA: MANIFIESTO Y ACCESIBILIDAD (manifiesto.html)
-    ====================================================================== -->
-    <div id="vista-manifiesto" class="vista-pagina">
-      <article class="max-w-[72ch]">
-        <div class="inline-block bg-tarjeta border border-borde text-secundario text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-md mb-4">
-          Identidad, Convivencia y WCAG 2.1 AA
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-tinta mb-5">Manifiesto Tinto Casimiro</h1>
-        
-        <p class="text-lg text-tinta leading-relaxed mb-6">
-          Creemos en recuperar la calma de las cafeterías de barrio: un lugar donde puedes sentarte a trabajar, programar o estudiar rodeado de otras personas que están en lo suyo, sin presión social, sin métricas de productividad tóxicas y sin ruido innecesario.
-        </p>
-        <p class="text-base text-secundario leading-relaxed mb-10">
-          La web moderna suele competir por nuestra atención con notificaciones, animaciones constantes y pantallas sobrecargadas. Tinto Casimiro propone lo opuesto: una arquitectura digital ligera, predecible y respetuosa con el ritmo cognitivo de cada persona.
-        </p>
-
-        <!-- Normas de convivencia -->
-        <section class="bg-tarjeta border border-borde rounded-lg p-6 sm:p-8 mb-8" aria-labelledby="normas-titulo">
-          <h2 id="normas-titulo" class="text-2xl font-bold text-tinta mb-4">Normas de convivencia en la mesa</h2>
-          <ul class="space-y-4 text-base text-tinta list-disc pl-5">
-            <li>
-              <strong>Respeto al silencio compartido:</strong> Mantén tu micrófono apagado durante los bloques de trabajo. Usa el chat o la voz únicamente durante los minutos de descanso acordados o para saludar brevemente al entrar y salir.
-            </li>
-            <li>
-              <strong>Cámara sin juicios ni obligaciones:</strong> Encender la cámara es completamente opcional. Si decides compartirla, enfoca tu cuaderno, tu taza de tinto o un plano neutro.
-            </li>
-            <li>
-              <strong>Puntualidad en los bloques:</strong> Respeta el ritmo elegido en la mesa (Pomodoro 50/10, 25/5 o flujo continuo) para no interrumpir la concentración grupal.
-            </li>
-            <li>
-              <strong>Cero tolerancia al acoso:</strong> Este es un espacio seguro de estudio y creación. Cualquier conducta invasiva o irrespetuosa conlleva la salida inmediata de la sala.
-            </li>
-          </ul>
-        </section>
-
-        <!-- Guía de accesibilidad WCAG -->
-        <section class="bg-tarjeta border border-borde border-l-4 border-l-tinto rounded-lg p-6 sm:p-8" aria-labelledby="wcag-titulo">
-          <h2 id="wcag-titulo" class="text-2xl font-bold text-tinta mb-4">Guía de accesibilidad (WCAG 2.1 AA)</h2>
-          <p class="text-secundario mb-5">
-            Cada decisión visual y técnica de este sitio responde a criterios verificables de accesibilidad e inclusión digital:
-          </p>
-          <ul class="space-y-4 text-base text-tinta list-disc pl-5">
-            <li>
-              <strong>Contraste cromático elevado (AAA / AA):</strong> Paleta cálida sobre fondo crema (<code class="bg-crema px-1.5 py-0.5 rounded text-sm">#F7F3EE</code>) con tinta oscura (<code class="bg-crema px-1.5 py-0.5 rounded text-sm">#1E1815</code>) que supera una relación de contraste de 12:1, evitando la fatiga ocular de los blancos puros.
-            </li>
-            <li>
-              <strong>Navegación íntegra por teclado:</strong> Todos los botones, selectores de filtro y controles de sala cuentan con estados de foco visibles de alto grosor (<code class="bg-crema px-1.5 py-0.5 rounded text-sm">:focus-visible</code>) y orden lógico de tabulación.
-            </li>
-            <li>
-              <strong>Cero movimiento innecesario:</strong> Ausencia deliberada de animaciones automáticas, carruseles o ventanas emergentes que distraigan o afecten a personas con sensibilidad vestibular o TDAH.
-            </li>
-            <li>
-              <strong>Servicio de Guía Visual:</strong> Acceso directo desde la portada para recibir orientación humana y descriptiva al ingresar a una mesa virtual.
-            </li>
-          </ul>
-        </section>
-      </article>
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-espresso text-crema py-8 mt-auto border-t border-secundario">
-    <div class="w-[92%] max-w-[1120px] mx-auto flex flex-wrap justify-between items-center gap-4 text-sm">
-      <div>
-        <p class="font-bold text-base">Tinto Casimiro</p>
-        <p class="text-crema/80">Plataforma ligera de acompañamiento para estudio y trabajo creativo.</p>
-      </div>
-      <div class="text-crema/80 sm:text-right">
-        <p>Arquitectura estática HTML/CSS • Sin rastreadores</p>
-        <p>Accesibilidad verificada WCAG 2.1 AA</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- LÓGICA INTERACTIVA DEL PROTOTIPO -->
-  <script>
-    // 1. NAVEGACIÓN ENTRE LAS 4 VISTAS DEL MAPA DEL SITIO
-    const nombresArchivo = {
-      inicio: 'index.html',
-      radar: 'radar.html',
-      mesa: 'mesa.html',
-      manifiesto: 'manifiesto.html'
-    };
-
-    function cambiarVista(vistaId, activarGuiaVisual = false) {
-      // Ocultar todas las vistas
-      document.querySelectorAll('.vista-pagina').forEach(vista => {
-        vista.classList.remove('activa');
-      });
-
-      // Mostrar la vista seleccionada
-      const vistaObjetivo = document.getElementById('vista-' + vistaId);
-      if (vistaObjetivo) {
-        vistaObjetivo.classList.add('activa');
-      }
-
-      // Actualizar indicador de archivo en la barra superior
-      const indicador = document.getElementById('indicador-archivo');
-      if (indicador) {
-        indicador.textContent = 'Archivo: ' + (nombresArchivo[vistaId] || 'index.html');
-      }
-
-      // Actualizar estado activo y aria-current en el menú
-      document.querySelectorAll('.nav-link').forEach(btn => {
-        const esActual = btn.dataset.nav === vistaId;
-        if (esActual) {
-          btn.classList.add('bg-borde', 'font-semibold');
-          btn.classList.remove('font-medium', 'hover:bg-borde/60');
-          btn.setAttribute('aria-current', 'page');
-        } else {
-          btn.classList.remove('bg-borde', 'font-semibold');
-          btn.classList.add('font-medium', 'hover:bg-borde/60');
-          btn.removeAttribute('aria-current');
-        }
-      });
-
-      // Manejar estado de Guía Visual en mesa.html
-      if (vistaId === 'mesa') {
-        const bannerGuia = document.getElementById('banner-guia-visual');
-        const cuartoSlot = document.getElementById('tarjeta-cuarto-participante');
-        if (activarGuiaVisual) {
-          bannerGuia.classList.remove('hidden');
-          cuartoSlot.innerHTML = `
-            <div class="w-full text-left flex flex-col justify-between h-full">
-              <div class="flex justify-between items-start">
-                <span class="text-xs bg-activo text-white px-2 py-0.5 rounded font-semibold">Guía Visual (Anfitrión)</span>
-                <span class="text-xs text-crema/70 bg-black/40 px-2 py-0.5 rounded">Disponible</span>
-              </div>
-              <div class="my-2 text-center">
-                <div class="w-12 h-12 mx-auto rounded-full bg-activo/30 border border-activo flex items-center justify-center font-bold text-crema">GV</div>
-                <p class="text-xs text-crema/90 mt-1.5">Listo para orientarte en la sala</p>
-              </div>
-              <div class="text-xs text-crema/70 border-t border-white/10 pt-2 text-center">Asistencia accesible activa</div>
-            </div>
-          `;
-        }
-      }
-
-      // Volver al inicio de la página suavemente sin animaciones bruscas
-      window.scrollTo(0, 0);
+    .controles-pomodoro {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
     }
 
-    function desactivarGuiaVisual() {
-      document.getElementById('banner-guia-visual').classList.add('hidden');
+    .selector-modo {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
-    function entrarAMesa(tituloMesa, subtituloRitmo) {
-      document.getElementById('mesa-titulo-principal').textContent = tituloMesa;
-      document.getElementById('mesa-subtitulo-ritmo').textContent = subtituloRitmo;
-      cambiarVista('mesa', false);
+    .selector-modo button {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      border-radius: 4px;
+      border: 1px solid var(--borde-suave);
+      background: var(--bg-crema);
+      cursor: pointer;
+      font-family: inherit;
     }
 
-    // 2. FILTRADO EN TIEMPO REAL EN EL RADAR (radar.html)
-    function filtrarMesas() {
-      const ritmo = document.getElementById('filtro-ritmo').value;
-      const musica = document.getElementById('filtro-musica').value;
-      const area = document.getElementById('filtro-area').value;
-
-      const tarjetas = document.querySelectorAll('.tarjeta-radar');
-      let visibles = 0;
-
-      tarjetas.forEach(tarjeta => {
-        const coincideRitmo = ritmo === 'todos' || tarjeta.dataset.ritmo === ritmo;
-        const coincideMusica = musica === 'todos' || tarjeta.dataset.musica === musica;
-        const coincideArea = area === 'todos' || tarjeta.dataset.area === area;
-
-        if (coincideRitmo && coincideMusica && coincideArea) {
-          tarjeta.style.display = 'flex';
-          visibles++;
-        } else {
-          tarjeta.style.display = 'none';
-        }
-      });
-
-      const contador = document.getElementById('contador-resultados');
-      const sinResultados = document.getElementById('sin-resultados');
-
-      contador.textContent = visibles === 1
-        ? 'Mostrando 1 mesa disponible'
-        : `Mostrando ${visibles} mesas disponibles`;
-
-      if (visibles === 0) {
-        sinResultados.classList.remove('hidden');
-      } else {
-        sinResultados.classList.add('hidden');
-      }
+    .selector-modo button.activo {
+      background: var(--acento-tinto);
+      color: #FFFFFF;
+      border-color: var(--acento-tinto);
     }
 
-    function reiniciarFiltros() {
-      document.getElementById('filtro-ritmo').value = 'todos';
-      document.getElementById('filtro-musica').value = 'todos';
-      document.getElementById('filtro-area').value = 'todos';
-      filtrarMesas();
+    .controles-audio {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
     }
 
-    // 3. CONTROLES SIMULADOS DE SALA JITSI (mesa.html)
-    let micActivo = false;
-    let camActiva = false;
-
-    function toggleMic() {
-      micActivo = !micActivo;
-      const btn = document.getElementById('btn-toggle-mic');
-      const icono = document.getElementById('icono-mic-propio');
-      const banner = document.getElementById('estado-microfono-banner');
-
-      if (micActivo) {
-        btn.textContent = 'Silenciar Micrófono';
-        btn.classList.add('bg-activo', 'border-activo');
-        icono.textContent = 'Mic: Activo';
-        icono.classList.remove('text-amber-300');
-        icono.classList.add('text-emerald-300');
-        banner.textContent = 'Micrófono abierto — Recuerda silenciarlo al volver al enfoque';
-      } else {
-        btn.textContent = 'Activar Micrófono (Solo descanso)';
-        btn.classList.remove('bg-activo', 'border-activo');
-        icono.textContent = 'Mic: Silenciado';
-        icono.classList.add('text-amber-300');
-        icono.classList.remove('text-emerald-300');
-        banner.textContent = 'Micrófono silenciado por norma de enfoque';
-      }
-    }
-
-    function toggleCam() {
-      camActiva = !camActiva;
-      const btn = document.getElementById('btn-toggle-cam');
-      const badge = document.getElementById('badge-cam-propia');
-      const textoCam = document.getElementById('texto-estado-cam');
-
-      if (camActiva) {
-        btn.textContent = 'Apagar Cámara';
-        badge.textContent = 'Cámara encendida (Plano escritorio)';
-        badge.classList.add('bg-activo', 'text-white');
-        textoCam.textContent = 'Compartiendo vista de escritorio y taza de tinto';
-      } else {
-        btn.textContent = 'Encender Cámara';
-        badge.textContent = 'Cámara apagada';
-        badge.classList.remove('bg-activo', 'text-white');
-        textoCam.textContent = 'Trabajando en maquetación';
-      }
-    }
-
-    // 4. TEMPORIZADOR POMODORO 50/10 MIN (mesa.html)
-    let tiempoRestante = 50 * 60;
-    let esDescanso = false;
-    let intervaloPomodoro = null;
-
-    function actualizarDisplayPomodoro() {
-      const minutos = Math.floor(tiempoRestante / 60);
-      const segundos = tiempoRestante % 60;
-      document.getElementById('display-tiempo').textContent =
-        `${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
-    }
-
-    function iniciarPomodoro() {
-      if (intervaloPomodoro) return;
-      intervaloPomodoro = setInterval(() => {
-        if (tiempoRestante > 0) {
-          tiempoRestante--;
-          actualizarDisplayPomodoro();
-        } else {
-          esDescanso = !esDescanso;
-          tiempoRestante = esDescanso ? 10 * 60 : 50 * 60;
-          document.getElementById('estado-pomodoro').textContent = esDescanso
-            ? 'Tiempo de descanso y estiramiento (10 min)'
-            : 'Bloque de enfoque profundo (50 min)';
-          actualizarDisplayPomodoro();
-        }
-      }, 1000);
-    }
-
-    function pausarPomodoro() {
-      clearInterval(intervaloPomodoro);
-      intervaloPomodoro = null;
-    }
-
-    function reiniciarPomodoro() {
-      pausarPomodoro();
-      tiempoRestante = esDescanso ? 10 * 60 : 50 * 60;
-      actualizarDisplayPomodoro();
-    }
-
-    function establecerModoPomodoro(descanso) {
-      pausarPomodoro();
-      esDescanso = descanso;
-      tiempoRestante = esDescanso ? 10 * 60 : 50 * 60;
-      document.getElementById('estado-pomodoro').textContent = esDescanso
-        ? 'Tiempo de descanso y estiramiento (10 min)'
-        : 'Bloque de enfoque profundo (50 min)';
-      actualizarDisplayPomodoro();
-    }
-
-    // 5. REPRODUCTOR DE AMBIENTE SONORO LIGERO (WEB AUDIO API SIN ARCHIVOS EXTERNOS PESADOS)
-    let audioCtx = null;
-    let audioActivo = false;
-    let masterGain = null;
-    let nodosActivos = [];
-
-    function detenerNodosAudio() {
-      nodosActivos.forEach(nodo => {
-        try {
-          if (nodo.stop) nodo.stop();
-          if (nodo.disconnect) nodo.disconnect();
-        } catch (e) {}
-      });
-      nodosActivos = [];
-    }
-
-    function iniciarSintesisAmbiente() {
-      if (!audioCtx) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-
-      detenerNodosAudio();
-
-      masterGain = audioCtx.createGain();
-      const vol = document.getElementById('volumen-audio').value / 100;
-      masterGain.gain.value = vol * 0.25;
-      masterGain.connect(audioCtx.destination);
-
-      const tipo = document.getElementById('selector-ambiente').value;
-
-      if (tipo === 'cafeteria') {
-        // Ruido rosa filtrado que simula lluvia suave y murmullo cálido de cafetería
-        const bufferSize = 2 * audioCtx.sampleRate;
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          b0 = 0.99886 * b0 + white * 0.0555179;
-          b1 = 0.99332 * b1 + white * 0.0750759;
-          b2 = 0.96900 * b2 + white * 0.1538520;
-          b3 = 0.86650 * b3 + white * 0.3104856;
-          b4 = 0.55000 * b4 + white * 0.5329522;
-          b5 = -0.7616 * b5 - white * 0.0168980;
-          output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
-          output[i] *= 0.05;
-          b6 = white * 0.115926;
-        }
-
-        const whiteNoise = audioCtx.createBufferSource();
-        whiteNoise.buffer = noiseBuffer;
-        whiteNoise.loop = true;
-
-        const filtroPasoBajo = audioCtx.createBiquadFilter();
-        filtroPasoBajo.type = 'lowpass';
-        filtroPasoBajo.frequency.value = 650;
-
-        whiteNoise.connect(filtroPasoBajo);
-        filtroPasoBajo.connect(masterGain);
-        whiteNoise.start(0);
-        nodosActivos.push(whiteNoise, filtroPasoBajo);
-      } else {
-        // Acorde cálido Lo-Fi (Fa Mayor 7 suave)
-        const frecuencias = [174.61, 220.00, 261.63, 329.63];
-        frecuencias.forEach(freq => {
-          const osc = audioCtx.createOscillator();
-          const oscGain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          oscGain.gain.value = 0.12;
-          osc.connect(oscGain);
-          oscGain.connect(masterGain);
-          osc.start();
-          nodosActivos.push(osc, oscGain);
-        });
-      }
-    }
-
-    function toggleAudioAmbiente() {
-      const btn = document.getElementById('btn-audio-toggle');
-      const estado = document.getElementById('estado-audio');
-
-      if (!audioActivo) {
-        iniciarSintesisAmbiente();
-        audioActivo = true;
-        btn.textContent = '⏸ Pausar ambiente';
-        estado.textContent = 'Reproduciendo';
-        estado.classList.add('text-activo');
-      } else {
-        detenerNodosAudio();
-        audioActivo = false;
-        btn.textContent = '▶ Reproducir ambiente';
-        estado.textContent = 'Detenido';
-        estado.classList.remove('text-activo');
-      }
-    }
-
-    function cambiarTipoAmbiente() {
-      if (audioActivo) {
-        iniciarSintesisAmbiente();
-      }
-    }
-
-    function ajustarVolumenAudio(valor) {
-      document.getElementById('valor-volumen').textContent = valor + '%';
-      if (masterGain) {
-        masterGain.gain.value = (valor / 100) * 0.25;
-      }
-    }
-  </script>
-</body>
-</html>
+    .controles-audio button {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.9rem;
+      border-radius: 4px
