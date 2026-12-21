@@ -1,1 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tinto Casimiro: cafetería virtual de estudio y trabajo con filtros de ritmo, ambiente sonoro, Mesa Virtual, Manifiesto accesible y apoyo de Guía Visual.">
+  <title>Tinto Casimiro | Cafetería virtual de estudio y trabajo</title>
+  <style>
+    :root {
+      --bg-crema: #F7F3EE;
+      --bg-tarjeta: #FFFFFF;
+      --bg-oscuro: #231A16;
+      --texto-principal: #1E1815;
+      --texto-secundario: #594D46;
+      --acento-tinto: #7A3E26;
+      --acento-tinto-hover: #5C2D1B;
+      --borde-suave: #DED5CC;
+      --estado-activo: #2E6F40;
+      --fuente-base: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --ancho-maximo: 1120px;
+      --radio: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--fuente-base);
+      background-color: var(--bg-crema);
+      color: var(--texto-principal);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--acento-tinto);
+      outline-offset: 2px;
+    }
+
+    .contenedor {
+      width: 90%;
+      max-width: var(--ancho-maximo);
+      margin: 0 auto;
+    }
+
+    /* Header fijo */
+    .header-fijo {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-crema);
+      border-bottom: 1px solid var(--borde-suave);
+      padding: 1rem 0;
+    }
+
+    .nav-contenedor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--texto-principal);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-enlaces {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-enlaces button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--texto-principal);
+      cursor: pointer;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .nav-enlaces button:hover,
+    .nav-enlaces button[aria-current="page"] {
+      background-color: var(--borde-suave);
+      font-weight: 700;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radio);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      font-size: 1rem;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .btn-primario {
+      background-color: var(--acento-tinto);
+      color: #FFFFFF;
+    }
+
+    .btn-primario:hover {
+      background-color: var(--acento-tinto-hover);
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      border-color: var(--texto-principal);
+      color: var(--texto-principal);
+    }
+
+    .btn-secundario:hover {
+      background-color: var(--texto-principal);
+      color: #FFFFFF;
+    }
+
+    main {
+      flex: 1;
+      padding: 2.5rem 0;
+    }
+
+    .vista {
+      display: none;
+    }
+
+    .vista.activa {
+      display: block;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .tarjeta-mesa {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--borde-suave);
+      border-radius: var(--radio);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .etiquetas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0;
+    }
+
+    .tag {
+      background-color: var(--bg-crema);
+      border: 1px solid var(--borde-suave);
+      font-size: 0.85rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .estado-cupo {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--estado-activo);
+    }
+
+    .hero {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--borde-suave);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--texto-secundario);
+      max-width: 65ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-acciones {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .bloque-inclusion {
+      background-color: var(--bg-tarjeta);
+      border-left: 4px solid var(--acento-tinto);
+      padding: 2rem;
+      border-radius: var(--radio);
+    }
+
+    .bloque-inclusion p {
+      margin-bottom: 1.25rem;
+      max-width: 70ch;
+    }
+
+    /* Filtros Radar */
+    .panel-filtros {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--borde-suave);
+      padding: 1.5rem;
+      border-radius: var(--radio);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .campo-filtro {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .campo-filtro label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .campo-filtro select {
+      padding: 0.6rem;
+      border: 1px solid var(--texto-secundario);
+      border-radius: 4px;
+      background-color: #FFFFFF;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    /* Sala Virtual */
+    .aviso-guia {
+      background-color: var(--bg-tarjeta);
+      border: 1px solid var(--acento-tinto);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radio);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .layout-mesa {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 850px) {
+      .layout-mesa {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contenedor-jitsi {
+      background-color: var(--bg-oscuro);
+      border-radius: var(--radio);
+      overflow: hidden;
+      min-height: 440px;
+    }
+
+    .contenedor-jitsi iframe {
+      width: 100%;
+      height: 10
 
