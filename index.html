@@ -888,5 +888,81 @@
     function actualizarReloj() {
       const display = document.getElementById('display-tiempo');
       const estado = document.getElementById('estado-pomodoro');
-      if (ritmoActual === 'continuo')
+      if (ritmoActual === 'continuo') {
+        display.textContent = 'LIBRE';
+        estado.textContent = 'Flujo continuo: trabajas sin cortes programados y pausas a tu ritmo.';
+        return;
+      }
+      const m = Math.floor(segundosRestantes / 60);
+      const s = segundosRestantes % 60;
+      display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      estado.textContent = enDescanso
+        ? `Descanso (${minutosDescanso} min)`
+        : `Bloque de enfoque (${minutosEnfoque} min)`;
+    }
 
+    function cambiarRitmo(nuevoRitmo) {
+      pausarReloj();
+      ritmoActual = nuevoRitmo;
+      enDescanso = false;
+
+      document.getElementById('modo-50-10').classList.toggle('activo', nuevoRitmo === '50-10');
+      document.getElementById('modo-25-5').classList.toggle('activo', nuevoRitmo === '25-5');
+      document.getElementById('modo-continuo').classList.toggle('activo', nuevoRitmo === 'continuo');
+      document.getElementById('controles-reloj').style.display = nuevoRitmo === 'continuo' ? 'none' : 'flex';
+
+      if (nuevoRitmo === '50-10') {
+        minutosEnfoque = 50;
+        minutosDescanso = 10;
+        segundosRestantes = 50 * 60;
+      } else if (nuevoRitmo === '25-5') {
+        minutosEnfoque = 25;
+        minutosDescanso = 5;
+        segundosRestantes = 25 * 60;
+      }
+      actualizarReloj();
+    }
+
+    function iniciarReloj() {
+      if (ritmoActual === 'continuo' || intervalo) return;
+      intervalo = setInterval(() => {
+        if (segundosRestantes > 0) {
+          segundosRestantes--;
+          actualizarReloj();
+        } else {
+          enDescanso = !enDescanso;
+          segundosRestantes = (enDescanso ? minutosDescanso : minutosEnfoque) * 60;
+          actualizarReloj();
+        }
+      }, 1000);
+    }
+
+    function pausarReloj() {
+      clearInterval(intervalo);
+      intervalo = null;
+    }
+
+    function reiniciarReloj() {
+      pausarReloj();
+      enDescanso = false;
+      segundosRestantes = minutosEnfoque * 60;
+      actualizarReloj();
+    }
+
+    function seleccionarAudio(tipo) {
+      document.getElementById('audio-lofi').classList.toggle('activo', tipo === 'lofi');
+      document.getElementById('audio-cafeteria').classList.toggle('activo', tipo === 'cafeteria');
+      document.getElementById('audio-silencio').classList.toggle('activo', tipo === 'silencio');
+
+      const msg = document.getElementById('estado-audio');
+      if (tipo === 'lofi') {
+        msg.textContent = 'Ambiente activo: Lo-Fi instrumental suave.';
+      } else if (tipo === 'cafeteria') {
+        msg.textContent = 'Ambiente activo: sonido tranquilo de cafeteria.';
+      } else {
+        msg.textContent = 'Ambiente activo: silencio absoluto (sin audio de fondo).';
+      }
+    }
+  </script>
+</body>
+</html>
