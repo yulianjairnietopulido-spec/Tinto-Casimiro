@@ -376,6 +376,70 @@
       color: var(--texto-secundario);
     }
 
+    /* Canal independiente Guia Visual (estilo emparejamiento directo por necesidad de apoyo) */
+    .sala-guia-directa {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 850px) {
+      .sala-guia-directa {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-emparejamiento {
+      background-color: var(--bg-oscuro);
+      color: #F7F3EE;
+      border-radius: var(--radio);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 360px;
+    }
+
+    .badge-canal-guia {
+      display: inline-block;
+      background-color: var(--acento-tinto);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .caja-match {
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radio);
+      padding: 1.25rem;
+    }
+
+    .caja-match p {
+      color: #F7F3EE;
+      margin-top: 0.4rem;
+    }
+
+    .acciones-omegle-guia {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .acciones-omegle-guia .btn-secundario {
+      border-color: #F7F3EE;
+      color: #F7F3EE;
+    }
+
+    .acciones-omegle-guia .btn-secundario:hover {
+      background-color: #F7F3EE;
+      color: var(--bg-oscuro);
+    }
+
     .contenido-lectura {
       max-width: 72ch;
     }
@@ -415,6 +479,7 @@
           <li><button type="button" id="nav-inicio" aria-current="page" onclick="mostrarVista('inicio')">Inicio</button></li>
           <li><button type="button" id="nav-radar" onclick="mostrarVista('radar')">El Radar</button></li>
           <li><button type="button" id="nav-mesa" onclick="mostrarVista('mesa')">Mesa Virtual</button></li>
+          <li><button type="button" id="nav-guia" onclick="mostrarVista('guia')">Guia Visual</button></li>
           <li><button type="button" id="nav-manifiesto" onclick="mostrarVista('manifiesto')">Manifiesto</button></li>
         </ul>
       </nav>
@@ -481,7 +546,7 @@
 
       <section class="bloque-inclusion" aria-labelledby="inclusion-titulo">
         <h2 id="inclusion-titulo">Inclusion y acompanamiento en la sala</h2>
-        <p>Encender la camara es opcional. Ademas, la opcion de <strong>Guia Visual</strong> esta pensada para personas ciegas o con discapacidad visual que deseen entrar acompanadas y solicitar ayuda por voz al sumarse a una mesa.</p>
+        <p>Encender la camara es opcional. Ademas, el canal de <strong>Guia Visual</strong> funciona aparte de las mesas de estudio como conexion directa por voz y orientacion para personas ciegas o con baja vision que necesiten apoyo al entrar o navegar.</p>
         <button type="button" class="btn btn-secundario" onclick="mostrarVista('manifiesto')">Ver normas y accesibilidad</button>
       </section>
     </div>
@@ -631,6 +696,51 @@
       </div>
     </div>
 
+    <div id="vista-guia" class="vista">
+      <h1>Guia Visual — Conexion Directa por Apoyo</h1>
+      <p style="margin-bottom: 1.5rem; color: var(--texto-secundario);">Espacio independiente de las mesas de estudio: emparejamiento rapido por necesidad de orientacion visual o apoyo voluntario, sin exigir camara.</p>
+
+      <div class="sala-guia-directa">
+        <section class="panel-emparejamiento" aria-labelledby="titulo-match-guia">
+          <div>
+            <span class="badge-canal-guia">CANAL INDEPENDIENTE • TIPO OMEGLE POR NECESIDAD</span>
+            <h2 id="titulo-match-guia" style="color: #F7F3EE; margin-bottom: 0.75rem;">Acompanamiento directo 1 a 1</h2>
+            <div class="caja-match" aria-live="polite">
+              <strong id="estado-conexion-guia">Listo para conectar</strong>
+              <p id="detalle-conexion-guia">Elige si necesitas apoyo visual o si entras como guia voluntario y pulsa <strong>Conectar ahora</strong>. Puedes pasar al siguiente contacto en cualquier momento.</p>
+            </div>
+          </div>
+
+          <div class="acciones-omegle-guia">
+            <button type="button" class="btn btn-primario" onclick="conectarGuia()">Conectar ahora</button>
+            <button type="button" class="btn btn-secundario" onclick="siguienteGuia()">Siguiente</button>
+            <button type="button" class="btn btn-secundario" onclick="finalizarGuia()">Finalizar</button>
+          </div>
+        </section>
+
+        <aside class="herramientas-mesa">
+          <section class="modulo-lateral" aria-labelledby="titulo-rol-guia">
+            <h2 id="titulo-rol-guia" style="font-size: 1.25rem; margin-bottom: 0.4rem;">Tu rol en este canal</h2>
+            <p style="font-size: 0.9rem; color: var(--texto-secundario);">Selecciona como entras hoy a la conexion:</p>
+            <div class="selector-modo" style="margin-top: 0.75rem;" role="group" aria-label="Seleccionar rol en Guia Visual">
+              <button type="button" id="rol-necesito" class="activo" onclick="seleccionarRolGuia('necesito')">Necesito Guia Visual</button>
+              <button type="button" id="rol-voluntario" onclick="seleccionarRolGuia('voluntario')">Soy Guia Voluntario</button>
+            </div>
+            <p id="texto-rol-guia" class="estado-audio">Modo seleccionado: solicitar orientacion por voz y descripcion clara.</p>
+          </section>
+
+          <section class="modulo-lateral" aria-labelledby="titulo-voz-guia">
+            <h2 id="titulo-voz-guia" style="font-size: 1.25rem; margin-bottom: 0.4rem;">Lectura por voz y camara</h2>
+            <p style="font-size: 0.9rem; color: var(--texto-secundario);">La camara nunca es obligatoria. Puedes escuchar en voz alta el estado de la conexion.</p>
+            <div class="controles-audio">
+              <button type="button" id="btn-leer-guia" onclick="leerEstadoGuia()">Escuchar estado en voz</button>
+              <button type="button" class="btn btn-secundario" style="padding: 0.45rem 0.8rem; font-size: 0.9rem;" onclick="mostrarVista('mesa')">Ir a Mesa Virtual</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
     <div id="vista-manifiesto" class="vista">
       <div class="contenido-lectura">
         <h1>Manifiesto Tinto Casimiro</h1>
@@ -666,7 +776,7 @@
   </footer>
 
   <script>
-    const vistas = ['inicio', 'radar', 'mesa', 'manifiesto'];
+    const vistas = ['inicio', 'radar', 'mesa', 'guia', 'manifiesto'];
 
     function mostrarVista(nombreVista) {
       vistas.forEach(v => {
@@ -691,10 +801,67 @@
     }
 
     function irAGuiaVisual() {
-      document.getElementById('titulo-mesa-activa').textContent = 'Mesa Virtual — Apoyo Guia Visual';
-      document.getElementById('aviso-guia').textContent =
-        'Guia Visual activada: un anfitrion de apoyo te acompanara por voz al ingresar para orientarte en la sala.';
-      mostrarVista('mesa');
+      mostrarVista('guia');
+    }
+
+    let rolGuia = 'necesito';
+    let indiceContactoGuia = 0;
+    const contactosApoyo = [
+      'Guia disponible: Camila (apoyo por voz y lectura de pantalla, camara apagada).',
+      'Guia disponible: Andres (orientacion paso a paso en salas y documentos, audio activo).',
+      'Guia disponible: Valentina (acompanamiento tranquilo para estudio y ubicacion en la sala).'
+    ];
+    const personasQuePidenApoyo = [
+      'Usuario buscando Guia Visual: necesita orientacion por voz para ubicar controles y entrar a estudiar.',
+      'Usuario buscando Guia Visual: requiere apoyo breve para revisar textos y navegar sin video.',
+      'Usuario buscando Guia Visual: solicita conexion rapida por audio para comenzar su sesion.'
+    ];
+
+    function seleccionarRolGuia(rol) {
+      rolGuia = rol;
+      document.getElementById('rol-necesito').classList.toggle('activo', rol === 'necesito');
+      document.getElementById('rol-voluntario').classList.toggle('activo', rol === 'voluntario');
+
+      const textoRol = document.getElementById('texto-rol-guia');
+      if (rol === 'necesito') {
+        textoRol.textContent = 'Modo seleccionado: solicitar orientacion por voz y descripcion clara.';
+      } else {
+        textoRol.textContent = 'Modo seleccionado: ofrecer apoyo voluntario y orientacion respetuosa.';
+      }
+    }
+
+    function conectarGuia() {
+      const lista = rolGuia === 'necesito' ? contactosApoyo : personasQuePidenApoyo;
+      const contacto = lista[indiceContactoGuia % lista.length];
+      document.getElementById('estado-conexion-guia').textContent = 'Conectado en canal Guia Visual';
+      document.getElementById('detalle-conexion-guia').textContent =
+        `${contacto} Si necesitas cambiar de persona, pulsa Siguiente.`;
+    }
+
+    function siguienteGuia() {
+      indiceContactoGuia++;
+      document.getElementById('estado-conexion-guia').textContent = 'Buscando siguiente contacto...';
+      document.getElementById('detalle-conexion-guia').textContent =
+        'Pasando a la siguiente persona disponible en el canal de Guia Visual.';
+      setTimeout(() => {
+        conectarGuia();
+      }, 350);
+    }
+
+    function finalizarGuia() {
+      document.getElementById('estado-conexion-guia').textContent = 'Conexion finalizada';
+      document.getElementById('detalle-conexion-guia').textContent =
+        'Cerraste el emparejamiento de Guia Visual. Puedes volver a conectar cuando lo necesites.';
+    }
+
+    function leerEstadoGuia() {
+      if (!('speechSynthesis' in window)) return;
+      const estado = document.getElementById('estado-conexion-guia').textContent;
+      const detalle = document.getElementById('detalle-conexion-guia').textContent;
+      const utterance = new SpeechSynthesisUtterance(`${estado}. ${detalle}`);
+      utterance.lang = 'es-ES';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
     }
 
     function filtrarMesas() {
@@ -721,82 +888,5 @@
     function actualizarReloj() {
       const display = document.getElementById('display-tiempo');
       const estado = document.getElementById('estado-pomodoro');
-      if (ritmoActual === 'continuo') {
-        display.textContent = 'LIBRE';
-        estado.textContent = 'Flujo continuo: trabajas sin cortes programados y pausas a tu ritmo.';
-        return;
-      }
-      const m = Math.floor(segundosRestantes / 60);
-      const s = segundosRestantes % 60;
-      display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      estado.textContent = enDescanso
-        ? `Descanso (${minutosDescanso} min)`
-        : `Bloque de enfoque (${minutosEnfoque} min)`;
-    }
-
-    function cambiarRitmo(nuevoRitmo) {
-      pausarReloj();
-      ritmoActual = nuevoRitmo;
-      enDescanso = false;
-
-      document.getElementById('modo-50-10').classList.toggle('activo', nuevoRitmo === '50-10');
-      document.getElementById('modo-25-5').classList.toggle('activo', nuevoRitmo === '25-5');
-      document.getElementById('modo-continuo').classList.toggle('activo', nuevoRitmo === 'continuo');
-      document.getElementById('controles-reloj').style.display = nuevoRitmo === 'continuo' ? 'none' : 'flex';
-
-      if (nuevoRitmo === '50-10') {
-        minutosEnfoque = 50;
-        minutosDescanso = 10;
-        segundosRestantes = 50 * 60;
-      } else if (nuevoRitmo === '25-5') {
-        minutosEnfoque = 25;
-        minutosDescanso = 5;
-        segundosRestantes = 25 * 60;
-      }
-      actualizarReloj();
-    }
-
-    function iniciarReloj() {
-      if (ritmoActual === 'continuo' || intervalo) return;
-      intervalo = setInterval(() => {
-        if (segundosRestantes > 0) {
-          segundosRestantes--;
-          actualizarReloj();
-        } else {
-          enDescanso = !enDescanso;
-          segundosRestantes = (enDescanso ? minutosDescanso : minutosEnfoque) * 60;
-          actualizarReloj();
-        }
-      }, 1000);
-    }
-
-    function pausarReloj() {
-      clearInterval(intervalo);
-      intervalo = null;
-    }
-
-    function reiniciarReloj() {
-      pausarReloj();
-      enDescanso = false;
-      segundosRestantes = minutosEnfoque * 60;
-      actualizarReloj();
-    }
-
-    function seleccionarAudio(tipo) {
-      document.getElementById('audio-lofi').classList.toggle('activo', tipo === 'lofi');
-      document.getElementById('audio-cafeteria').classList.toggle('activo', tipo === 'cafeteria');
-      document.getElementById('audio-silencio').classList.toggle('activo', tipo === 'silencio');
-
-      const msg = document.getElementById('estado-audio');
-      if (tipo === 'lofi') {
-        msg.textContent = 'Ambiente activo: Lo-Fi instrumental suave.';
-      } else if (tipo === 'cafeteria') {
-        msg.textContent = 'Ambiente activo: sonido tranquilo de cafeteria.';
-      } else {
-        msg.textContent = 'Ambiente activo: silencio absoluto (sin audio de fondo).';
-      }
-    }
-  </script>
-</body>
-</html>
+      if (ritmoActual === 'continuo')
 
